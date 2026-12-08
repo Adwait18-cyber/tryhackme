@@ -17,7 +17,8 @@ def login_required(view):
         return view(**kwargs)
     return wrapped_view
 
-def valid_email(email): return bool(re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+",email))
+def valid_email(email):
+    return bool(re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+",email))
 
 @auth_bp.route("/register",methods=["GET","POST"])
 @limiter.limit("5 per hour",methods=["POST"])
