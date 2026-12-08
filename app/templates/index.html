@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Welcome · Secure Portal{% endblock %}
+{% block content %}<h1>Authentication learning project</h1><p>A Flask application demonstrating secure account registration and session-based login.</p>
+{% if logged_in %}<p><a class="button" href="{{ url_for('main.dashboard') }}">Open dashboard</a></p>{% else %}
+<p><a class="button" href="{{ url_for('auth.register') }}">Create account</a> <a href="{{ url_for('auth.login') }}">Log in</a></p>{% endif %}{% endblock %}
