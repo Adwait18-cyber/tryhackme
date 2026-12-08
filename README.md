@@ -22,3 +22,17 @@ Here are the rooms I have successfully completed so far:
 ### 🏅 My Badge
 ![](https://tryhackme-badges.s3.amazonaws.com/adwaitmankeshwar48.png)# tryhackme
 My TryHackMe progress, notes, and write-ups.
+
+
+---
+
+## 🔐 Secure Flask Authentication Project
+
+This repository also contains a hands-on Flask authentication project covering account registration, Argon2id password hashing, server-side sessions, CSRF protection, rate limiting, protected routes, and automated tests.
+
+- **Project guide:** [README_AUTH.md](README_AUTH.md)
+- **Application:** `app/`
+- **Automated tests:** `tests/`
+- **GitHub Actions:** `.github/workflows/tests.yml`
+
+The application is an educational security project. Follow the deployment and production-hardening notes in the project guide before exposing it publicly.
