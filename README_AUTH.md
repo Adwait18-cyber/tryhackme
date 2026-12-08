@@ -97,7 +97,7 @@ Before exposing any authentication service to real users:
 
 - Deploy behind correctly configured HTTPS.
 - Set a high-entropy secret in the hosting provider's secret manager.
-- Use PostgreSQL and shared Redis rate-limit storage.
+- Use PostgreSQL with a SQLAlchemy URL such as postgresql+psycopg://USER:PASSWORD@HOST/DATABASE and shared Redis rate-limit storage such as redis://HOST:6379/0.
 - Set \`APP_ENV=production\`, \`COOKIE_SECURE=true\`, and the correct \`TRUSTED_HOSTS\`.
 - Configure backups, monitoring, logging, and incident response.
 - Add and test account verification, password recovery, account lockout/risk controls, and audit events as required by the product.
