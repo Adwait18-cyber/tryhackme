@@ -76,6 +76,23 @@ def test_login_and_protected_dashboard(client):
     assert b"learner@example.com" in client.get("/dashboard").data
 
 
+def test_login_rotates_server_side_session_identifier(client):
+    register(client)
+    client.post(
+        "/login",
+        data={"email": "learner@example.com", "password": "incorrect password"},
+    )
+    old_cookie = client.get_cookie("tryhackme_session")
+    assert old_cookie is not None
+
+    response = login(client)
+    new_cookie = client.get_cookie("tryhackme_session")
+
+    assert response.status_code == 302
+    assert new_cookie is not None
+    assert old_cookie.value != new_cookie.value
+
+
 def test_invalid_password_does_not_login(client):
     register(client)
     response = login(client, password="incorrect password")
