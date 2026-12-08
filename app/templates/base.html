@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Secure Portal{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><main class="card"><header><a href="{{ url_for('main.index') }}" class="brand">TryHackMe Secure Portal</a></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<p class="notice {{ category }}" role="status">{{ message }}</p>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main></body></html>
