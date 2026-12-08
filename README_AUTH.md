@@ -76,7 +76,7 @@ The tests cover password hashing, malformed and normalized email addresses, pass
 1. Registration normalizes and validates the email address and enforces the password length policy.
 2. The password is hashed with Argon2id; only the hash is stored.
 3. Login verifies the submitted password and returns the same user-facing error for unknown accounts and incorrect passwords.
-4. On successful login, the previous server-side session is cleared before the user ID is stored.
+4. On successful login, the previous server-side session is cleared, the authenticated user ID is stored, and Flask-Session regenerates the session identifier to reduce session-fixation risk.
 5. The dashboard checks that the session user ID still maps to an account.
 6. Logout is a CSRF-protected POST request that clears the server-side session.
 
