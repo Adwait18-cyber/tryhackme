@@ -1,6 +1,8 @@
 import re
 
-from app import db
+import pytest
+
+from app import create_app, db
 from app.models import User
 
 
@@ -153,3 +155,36 @@ def test_login_rate_limit_returns_429(rate_limited_client):
     ]
     assert responses[-1].status_code == 429
     assert b"Too many attempts" in responses[-1].data
+
+
+def test_production_requires_secure_cookies(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("SECRET_KEY", "production-test-secret")
+    monkeypatch.setenv("COOKIE_SECURE", "false")
+    monkeypatch.setenv("RATELIMIT_STORAGE_URI", "redis://localhost:6379/0")
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://user:pass@localhost/app")
+
+    with pytest.raises(RuntimeError, match="COOKIE_SECURE=true"):
+        create_app()
+
+
+def test_production_requires_shared_rate_limit_storage(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("SECRET_KEY", "production-test-secret")
+    monkeypatch.setenv("COOKIE_SECURE", "true")
+    monkeypatch.setenv("RATELIMIT_STORAGE_URI", "memory://")
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://user:pass@localhost/app")
+
+    with pytest.raises(RuntimeError, match="shared rate-limit storage"):
+        create_app()
+
+
+def test_production_rejects_sqlite(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("SECRET_KEY", "production-test-secret")
+    monkeypatch.setenv("COOKIE_SECURE", "true")
+    monkeypatch.setenv("RATELIMIT_STORAGE_URI", "redis://localhost:6379/0")
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///production.sqlite")
+
+    with pytest.raises(RuntimeError, match="managed database"):
+        create_app()
