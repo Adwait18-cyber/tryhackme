@@ -185,6 +185,19 @@ def test_production_rejects_sqlite(monkeypatch):
     monkeypatch.setenv("COOKIE_SECURE", "true")
     monkeypatch.setenv("RATELIMIT_STORAGE_URI", "redis://localhost:6379/0")
     monkeypatch.setenv("DATABASE_URL", "sqlite:///production.sqlite")
+    monkeypatch.setenv("TRUSTED_HOSTS", "auth.example.test")
 
     with pytest.raises(RuntimeError, match="managed database"):
+        create_app()
+
+
+def test_production_requires_trusted_hosts(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("SECRET_KEY", "production-test-secret")
+    monkeypatch.setenv("COOKIE_SECURE", "true")
+    monkeypatch.setenv("RATELIMIT_STORAGE_URI", "redis://localhost:6379/0")
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://user:pass@localhost/app")
+    monkeypatch.delenv("TRUSTED_HOSTS", raising=False)
+
+    with pytest.raises(RuntimeError, match="TRUSTED_HOSTS"):
         create_app()
