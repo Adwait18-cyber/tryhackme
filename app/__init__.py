@@ -42,6 +42,7 @@ def create_app(test_config=None):
         SESSION_SQLALCHEMY_TABLE="server_sessions",
         SESSION_COOKIE_NAME="__Host-tryhackme_session",
         SESSION_COOKIE_PATH="/",
+        SESSION_COOKIE_DOMAIN=None,
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SECURE=os.environ.get("COOKIE_SECURE", "true").lower() == "true",
         SESSION_COOKIE_SAMESITE="Lax",
@@ -76,6 +77,8 @@ def create_app(test_config=None):
             raise RuntimeError("Production requires shared rate-limit storage such as Redis.")
         if app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite:"):
             raise RuntimeError("Production requires a managed database such as PostgreSQL.")
+        if not app.config.get("TRUSTED_HOSTS"):
+            raise RuntimeError("Production requires TRUSTED_HOSTS to be configured.")
 
     os.makedirs(app.instance_path, exist_ok=True)
     db.init_app(app)
