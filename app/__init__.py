@@ -1,5 +1,6 @@
 import os
 from datetime import timedelta
+from uuid import uuid4
 
 from flask import Flask, render_template, request
 from flask_limiter import Limiter
@@ -58,6 +59,11 @@ def create_app(test_config=None):
 
     if test_config:
         app.config.update(test_config)
+
+    # Flask-Session registers its SQLAlchemy table in shared metadata. Give each
+    # isolated test app a unique table name so multiple app fixtures can coexist.
+    if app.config.get("TESTING"):
+        app.config["SESSION_SQLALCHEMY_TABLE"] = f"server_sessions_test_{uuid4().hex}"
 
     if not app.config.get("SECRET_KEY"):
         if app.config.get("TESTING"):
