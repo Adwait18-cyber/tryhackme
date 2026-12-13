@@ -19,7 +19,6 @@ from . import db, limiter
 from .models import User
 from .security import hash_password, password_needs_rehash, verify_password
 
-
 auth_bp = Blueprint("auth", __name__)
 EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
