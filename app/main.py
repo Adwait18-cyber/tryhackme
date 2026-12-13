@@ -2,7 +2,6 @@ from flask import Blueprint, g, render_template, session
 
 from .auth import login_required
 
-
 main_bp = Blueprint("main", __name__)
 
 
