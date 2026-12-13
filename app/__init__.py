@@ -50,7 +50,9 @@ def create_app(test_config=None):
         PERMANENT_SESSION_LIFETIME=timedelta(minutes=30),
         SESSION_REFRESH_EACH_REQUEST=False,
         MAX_CONTENT_LENGTH=16 * 1024,
-        WTF_CSRF_TIME_LIMIT=timedelta(hours=1),
+        # Flask-WTF forwards this to ItsDangerous as max_age, which expects
+        # an integer number of seconds rather than a timedelta instance.
+        WTF_CSRF_TIME_LIMIT=3600,
         WTF_CSRF_SSL_STRICT=True,
         RATELIMIT_STORAGE_URI=os.environ.get("RATELIMIT_STORAGE_URI", "memory://"),
         RATELIMIT_HEADERS_ENABLED=True,
