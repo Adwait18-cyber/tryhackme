@@ -32,6 +32,17 @@ Introductory rooms currently recorded:
 
 This is a self-reported learning record, not a certificate or independent verification. Keep it accurate and add a room only after completing it. For each new room, write your own short notes: what you learned, one concept you can explain, and one question you still have. Never publish room answers, flags, credentials, or material that violates platform rules.
 
+### Offline practice
+
+Run six original questions on computer memory, log evidence, security careers and the Flask session lifecycle. Each answer includes feedback. The quiz runs locally with Python 3 and saves no results. It is independent of TryHackMe and awards no platform credit.
+
+```bash
+python practice/review.py
+python -m unittest discover -s practice -v
+```
+
+For a follow-up, trace the login and logout handlers in [app/auth.py](app/auth.py). Explain why a fresh dashboard request after logout should redirect to login. Compare your reasoning with `test_logout_clears_session` in [the authentication tests](tests/test_auth.py).
+
 ## Featured project: Secure Flask Authentication
 
 A small server-rendered Flask application for studying authentication and secure web-development practices.
